@@ -11,7 +11,6 @@ This project is my personal portfolio website. It showcases my projects, skills,
 ## Tech Stack
 - HTML
 - CSS
-- JavaScript
 - GitHub Pages
 
 ## Features
@@ -26,3 +25,12 @@ To run locally:
 ```bash
 git clone https://github.com/taeganirving/Personal-Website.git
 cd Personal-Website
+```
+
+Open `index.html` in your browser or start a local server from the project directory.
+
+```bash
+python3 -m http.server 8000
+```
+
+Visit [localhost](http://localhost:8000/).
