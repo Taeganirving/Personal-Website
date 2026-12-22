@@ -23,7 +23,29 @@ body {
     background-size: 130px 130px;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #00C2FF;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 12px;
+    z-index: 1001;
+    padding: 12px;
+    color: #050816;
+    background: #00C2FF;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
 section {
+    scroll-margin-top: 100px;
     padding: 120px 10%;
 }
 
@@ -104,8 +126,13 @@ nav a:hover {
 
 .hero-content p {
     max-width: 550px;
-    color: #7A8CA5;
+    color: #A8BCD4;
     margin-bottom: 40px;
+}
+
+.hero-metadata,
+.hero-buttons {
+    flex-wrap: wrap;
 }
 
 .hero-metadata {
@@ -243,6 +270,11 @@ nav a:hover {
     background: rgba(255, 255, 255, 0.04);
     backdrop-filter: blur(20px);
     transition: transform 0.3s;
+}
+
+.project-card small {
+    display: block;
+    color: #A8BCD4;
 }
 
 .project-status,
@@ -412,10 +444,6 @@ footer {
         margin-bottom: 28px;
     }
 
-    .hero-metadata {
-        flex-wrap: wrap;
-    }
-
     .code-card {
         width: 100%;
         max-width: 700px;
@@ -541,5 +569,24 @@ footer {
         flex-direction: column;
         align-items: center;
         gap: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    nav a,
+    .btn,
+    .btn-secondary,
+    .project-card {
+        transition: none;
+    }
+
+    .btn:hover,
+    .btn-secondary:hover,
+    .project-card:hover {
+        transform: none;
     }
 }
